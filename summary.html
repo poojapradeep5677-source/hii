@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriTrack Pro - Summary</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="app-body">
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <div class="sidebar-logo">💚 NutriTrack Pro</div>
+        <ul class="nav-links">
+            <li><a href="index.html"><span>🏠</span> <text>Dashboard</text></a></li>
+            <li><a href="meals.html"><span>🍽️</span> <text>Meals</text></a></li>
+            <li class="active"><a href="summary.html"><span>📊</span> <text>Summary</text></a></li>
+            <li><a href="goals.html"><span>🎯</span> <text>Goals</text></a></li>
+            <li><a href="progress.html"><span>📈</span> <text>Progress</text></a></li>
+        </ul>
+        <button class="btn btn-outline logout-btn" onclick="logout()">Logout</button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="top-header sticky">
+            <h2>Health Summary</h2>
+            <div class="header-actions">
+                <div class="theme-toggle" onclick="toggleTheme()">🌙</div>
+                <div class="user-avatar" id="headerAvatar">U</div>
+            </div>
+        </header>
+
+        <div class="content-wrapper scroll-anim">
+            <div class="grid-3-col">
+                <div class="glass-card stat-card summary-stat">
+                    <div class="stat-info">
+                        <p>Total Calories Consumed</p>
+                        <h2 id="sumConsumed" class="text-primary mt-5">0</h2>
+                    </div>
+                </div>
+                <div class="glass-card stat-card summary-stat">
+                    <div class="stat-info">
+                        <p>Calories Burned</p>
+                        <h2 id="sumBurned" class="text-success mt-5">0</h2>
+                    </div>
+                </div>
+                <div class="glass-card stat-card summary-stat">
+                    <div class="stat-info">
+                        <p>Remaining Calories</p>
+                        <h2 id="sumRemaining" class="text-warning mt-5">0</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-2-col mt-20">
+                <div class="glass-card">
+                    <h3>🧬 Macronutrients Profile</h3>
+                    <div class="macro-stats mt-20">
+                        <div class="mt-10">
+                            <div class="flex-between mb-5"><span>🥩 Protein</span> <span id="macroPro">0g</span></div>
+                            <div class="progress-bar-bg"><div class="progress-bar-fill protein-fill" id="proBar" style="width:0%"></div></div>
+                        </div>
+                        <div class="mt-15">
+                            <div class="flex-between mb-5"><span>🍞 Carbs</span> <span id="macroCarbs">0g</span></div>
+                            <div class="progress-bar-bg"><div class="progress-bar-fill carbs-fill" id="carbsBar" style="width:0%"></div></div>
+                        </div>
+                        <div class="mt-15">
+                            <div class="flex-between mb-5"><span>🥑 Fat</span> <span id="macroFat">0g</span></div>
+                            <div class="progress-bar-bg"><div class="progress-bar-fill fat-fill" id="fatBar" style="width:0%"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card">
+                    <h3>🤖 AI Health Suggestions</h3>
+                    <ul class="activity-list mt-10" id="aiSuggestions">
+                        <!-- Populated by JS -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="toast" class="toast hidden-toast"></div>
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", initSummary);
+    </script>
+</body>
+</html>

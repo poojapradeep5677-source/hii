@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriTrack Pro - Meals</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="app-body">
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <div class="sidebar-logo">💚 NutriTrack Pro</div>
+        <ul class="nav-links">
+            <li><a href="index.html"><span>🏠</span> <text>Dashboard</text></a></li>
+            <li class="active"><a href="meals.html"><span>🍽️</span> <text>Meals</text></a></li>
+            <li><a href="summary.html"><span>📊</span> <text>Summary</text></a></li>
+            <li><a href="goals.html"><span>🎯</span> <text>Goals</text></a></li>
+            <li><a href="progress.html"><span>📈</span> <text>Progress</text></a></li>
+        </ul>
+        <button class="btn btn-outline logout-btn" onclick="logout()">Logout</button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="top-header sticky">
+            <h2>Meals Log</h2>
+            <div class="header-actions">
+                <div class="theme-toggle" onclick="toggleTheme()">🌙</div>
+                <div class="user-avatar" id="headerAvatar">U</div>
+            </div>
+        </header>
+
+        <div class="content-wrapper scroll-anim">
+            <div class="tabs-container">
+                <div class="meal-tabs">
+                    <button class="tab-btn active" onclick="switchMealTab('breakfast')">Breakfast</button>
+                    <button class="tab-btn" onclick="switchMealTab('lunch')">Lunch</button>
+                    <button class="tab-btn" onclick="switchMealTab('dinner')">Dinner</button>
+                    <button class="tab-btn" onclick="switchMealTab('snacks')">Snacks</button>
+                </div>
+            </div>
+
+            <div class="grid-2-col mt-20">
+                <!-- Add Food & AI Search -->
+                <div class="glass-card ai-food-card">
+                    <h3>🔍 Add Food / AI Detection</h3>
+                    
+                    <div class="ai-upload-section mt-10">
+                        <label class="file-upload-label">
+                            📸 Upload Food Image
+                            <input type="file" id="foodImage" accept="image/*" class="hidden-input" onchange="previewFoodImage()">
+                        </label>
+                        <div id="imagePreviewContainer" class="image-preview mt-10 hidden">
+                            <img id="foodImagePreview" src="" alt="Food Preview">
+                            <button class="btn btn-ai mt-10 w-100" onclick="detectFoodAI()">🤖 Detect Food using AI</button>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-10 mb-10 text-muted">OR</div>
+
+                    <div class="search-section position-relative">
+                        <input type="text" id="foodSearch" class="form-input" placeholder="Search food database..." onkeyup="searchFoods()">
+                        <ul id="searchResults" class="search-results hidden"></ul>
+                    </div>
+
+                    <div id="selectedFoodSection" class="selected-food-section mt-20 p-20 hidden">
+                        <h4 id="selFoodName" class="text-primary text-large">--</h4>
+                        <div class="mt-10 mb-10">
+                            <span class="badge">🔥 <span id="selCal">0</span> cal</span>
+                            <span class="badge">🥩 <span id="selPro">0</span>g P</span>
+                            <span class="badge">🍞 <span id="selCarbs">0</span>g C</span>
+                            <span class="badge">🥑 <span id="selFat">0</span>g F</span>
+                        </div>
+                        <div class="flex-row align-center mt-10">
+                            <input type="number" id="foodWeight" class="form-input" placeholder="Weight (g)" value="100" min="1" oninput="updateMealCalc()">
+                            <span class="text-muted mr-10">grams</span>
+                            <button class="btn btn-primary w-100 ml-10" onclick="addMeal()">Add Meal</button>
+                        </div>
+                        <div class="mt-10 text-small text-muted">
+                            Total Calculation: <strong id="calcCal" class="text-main">0</strong> kcal
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Meal List -->
+                <div class="glass-card meal-list-card">
+                    <h3 id="currentTabTitle">Breakfast</h3>
+                    <div class="mt-10">
+                        <ul id="mealList" class="activity-list">
+                            <!-- Populated via JS -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="toast" class="toast hidden-toast"></div>
+    <script src="data/foods.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", initMeals);
+    </script>
+</body>
+</html>

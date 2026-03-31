@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriTrack Pro - Progress</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="app-body">
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <div class="sidebar-logo">💚 NutriTrack Pro</div>
+        <ul class="nav-links">
+            <li><a href="index.html"><span>🏠</span> <text>Dashboard</text></a></li>
+            <li><a href="meals.html"><span>🍽️</span> <text>Meals</text></a></li>
+            <li><a href="summary.html"><span>📊</span> <text>Summary</text></a></li>
+            <li><a href="goals.html"><span>🎯</span> <text>Goals</text></a></li>
+            <li class="active"><a href="progress.html"><span>📈</span> <text>Progress</text></a></li>
+        </ul>
+        <button class="btn btn-outline logout-btn" onclick="logout()">Logout</button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="top-header sticky">
+            <h2>Analytics & Progress</h2>
+            <div class="header-actions">
+                <div class="theme-toggle" onclick="toggleTheme()">🌙</div>
+                <div class="user-avatar" id="headerAvatar">U</div>
+            </div>
+        </header>
+
+        <div class="content-wrapper scroll-anim">
+            <div class="grid-2-col">
+                <div class="glass-card">
+                    <h3>📈 Weight Progress</h3>
+                    <div class="chart-container mt-20">
+                        <canvas id="weightChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="glass-card">
+                    <h3>🔥 Calories Trend (Last 7 Days)</h3>
+                    <div class="chart-container mt-20">
+                        <canvas id="caloriesChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="toast" class="toast hidden-toast"></div>
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", initProgress);
+    </script>
+</body>
+</html>

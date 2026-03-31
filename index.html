@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriTrack Pro - Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="app-body">
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <div class="sidebar-logo">💚 NutriTrack Pro</div>
+        <ul class="nav-links">
+            <li class="active"><a href="index.html"><span>🏠</span> <text>Dashboard</text></a></li>
+            <li><a href="meals.html"><span>🍽️</span> <text>Meals</text></a></li>
+            <li><a href="summary.html"><span>📊</span> <text>Summary</text></a></li>
+            <li><a href="goals.html"><span>🎯</span> <text>Goals</text></a></li>
+            <li><a href="progress.html"><span>📈</span> <text>Progress</text></a></li>
+        </ul>
+        <button class="btn btn-outline logout-btn" onclick="logout()">Logout</button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="top-header sticky">
+            <h2>Dashboard</h2>
+            <div class="header-actions">
+                <div class="theme-toggle" onclick="toggleTheme()">🌙</div>
+                <div class="user-avatar" id="headerAvatar">U</div>
+            </div>
+        </header>
+
+        <div class="content-wrapper scroll-anim">
+            <!-- User Info Card & Health Metrics -->
+            <div class="grid-2-col">
+                <div class="glass-card user-card">
+                    <h3>👤 User Profile</h3>
+                    <div class="profile-details">
+                        <div class="avatar-large" id="profileAvatar">U</div>
+                        <div class="details-text">
+                            <h2 id="displayUserName">User</h2>
+                            <p>Height: <span id="displayHeight">--</span> cm | Weight: <span id="displayWeight">--</span> kg</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card metrics-card">
+                    <h3>🧮 Health Metrics</h3>
+                    <div class="metrics-grid">
+                        <div class="metric-item">
+                            <span class="metric-label">BMI</span>
+                            <span class="metric-val" id="displayBMI">--</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">BMR</span>
+                            <span class="metric-val" id="displayBMR">--</span>
+                        </div>
+                        <div class="metric-item highlight-metric">
+                            <span class="metric-label">Daily Calorie Goal</span>
+                            <span class="metric-val" id="displayCalGoal">--</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Cards -->
+            <div class="grid-4-col mt-20">
+                <div class="glass-card stat-card">
+                    <div class="stat-icon">🍔</div>
+                    <div class="stat-info">
+                        <p>Consumed</p>
+                        <h3 id="statConsumed">0 kcal</h3>
+                    </div>
+                </div>
+                <div class="stat-card glass-card">
+                    <div class="stat-icon">🔥</div>
+                    <div class="stat-info">
+                        <p>Burned</p>
+                        <h3 id="statBurned">0 kcal</h3>
+                    </div>
+                </div>
+                <div class="stat-card glass-card">
+                    <div class="stat-icon">⚡</div>
+                    <div class="stat-info">
+                        <p>Remaining</p>
+                        <h3 id="statRemaining">0 kcal</h3>
+                    </div>
+                </div>
+                <div class="stat-card glass-card water-card">
+                    <div class="stat-icon">💧</div>
+                    <div class="stat-info">
+                        <p>Water Intake</p>
+                        <h3 id="statWater">0 L</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trackers -->
+            <div class="grid-2-col mt-20">
+                <div class="glass-card">
+                    <h3>💧 Water Tracker</h3>
+                    <div class="water-progress-container mt-10">
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill water-fill" id="waterProgressBar" style="width:0%"></div>
+                        </div>
+                        <p class="text-center mt-10" id="waterText">0 / 3 Liters</p>
+                    </div>
+                    <div class="flex-row justify-center mt-10">
+                        <button class="btn btn-water" onclick="addWater(0.25)">+ 250ml</button>
+                        <button class="btn btn-water" onclick="addWater(0.50)">+ 500ml</button>
+                    </div>
+                </div>
+                <div class="glass-card">
+                    <h3>🏃 Activity Tracker</h3>
+                    <div class="activity-input mt-10">
+                        <select id="activityType" class="form-input">
+                            <option value="walking">Walking (200 kcal/hr)</option>
+                            <option value="running">Running (600 kcal/hr)</option>
+                            <option value="gym">Gym (400 kcal/hr)</option>
+                            <option value="yoga">Yoga (150 kcal/hr)</option>
+                        </select>
+                        <input type="number" id="activityDuration" placeholder="Minutes" class="form-input mt-10" min="1">
+                        <button class="btn btn-primary mt-10 w-100" onclick="logActivity()">Log Activity</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity Log -->
+            <div class="glass-card mt-20 p-20">
+                <h3>📜 Recent Activities</h3>
+                <ul class="activity-list mt-10" id="activityList">
+                    <div class="empty-state">No activities logged yet.</div>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <div id="toast" class="toast hidden-toast"></div>
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", initDashboard);
+    </script>
+</body>
+</html>
