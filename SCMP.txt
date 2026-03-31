@@ -1,0 +1,43 @@
+Software Configuration Management (SCM)
+
+Project: FitLedger
+
+----------------------------------------
+VERSION CONTROL
+----------------------------------------
+
+v1.0 - Login Module
+v1.1 - Dashboard
+v1.2 - Meals Tracker
+v1.3 - Summary Reports
+
+----------------------------------------
+SCM DETAILS
+----------------------------------------
+
+Version Control Tool: Git
+Repository: GitHub
+
+Commands Used:
+git add .
+git commit -m "Version update"
+git push
+
+----------------------------------------
+BRANCHING
+----------------------------------------
+
+Branch: main
+Feature Branch Example: feature-ui
+
+----------------------------------------
+BENEFITS
+----------------------------------------
+
+- Track changes
+- Maintain version history
+- Easy rollback
+- Organized development
+- Collaboration support
+
+----------------------------------------
