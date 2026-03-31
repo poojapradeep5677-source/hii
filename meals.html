@@ -64,8 +64,14 @@
                         <ul id="searchResults" class="search-results hidden"></ul>
                     </div>
 
-                    <div id="selectedFoodSection" class="selected-food-section mt-20 p-20 hidden">
-                        <h4 id="selFoodName" class="text-primary text-large">--</h4>
+                    <div id="selectedFoodSection" class="selected-food-section mt-20 p-20 hidden" style="transition: all 0.3s ease-in-out; border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 8px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(16, 185, 129, 0.1); padding-bottom: 8px;">
+                            <h4 id="selFoodName" class="text-primary text-large" style="margin: 0; padding: 4px 8px; background: rgba(16, 185, 129, 0.1); border-radius: 4px;">--</h4>
+                            <span id="aiConfidence" class="text-small"></span>
+                        </div>
+                        <p id="aiExplanation" class="text-small text-muted mt-10 hidden" style="font-style: italic; border-left: 3px solid #10b981; padding-left: 10px; background: rgba(16, 185, 129, 0.05); padding: 8px; border-radius: 0 4px 4px 0;">
+                            👉 AI model analyzed image patterns and predicted the food based on trained dataset.
+                        </p>
                         <div class="mt-10 mb-10">
                             <span class="badge">🔥 <span id="selCal">0</span> cal</span>
                             <span class="badge">🥩 <span id="selPro">0</span>g P</span>

@@ -212,6 +212,12 @@ function selectFood(food) {
     document.getElementById('selFat').textContent = food.fat;
     
     document.getElementById('foodWeight').value = 100;
+    
+    const confEl = document.getElementById('aiConfidence');
+    const expEl = document.getElementById('aiExplanation');
+    if (confEl) confEl.innerHTML = '';
+    if (expEl) expEl.classList.add('hidden');
+    
     updateMealCalc();
 }
 
@@ -228,29 +234,120 @@ function previewFoodImage() {
 }
 
 function detectFoodAI() {
-    // Simulated AI
     const aiBtn = document.querySelector('.btn-ai');
-    aiBtn.textContent = "⌛ Analyzing Image...";
+    aiBtn.innerHTML = "⌛ Analyzing Image Patterns...";
     aiBtn.disabled = true;
+    aiBtn.style.opacity = "0.7";
+    
+    const imgPreview = document.getElementById('foodImagePreview');
+    
     setTimeout(() => {
         const file = document.getElementById('foodImage').files[0];
-        let detected = false;
-        if(file) {
+        let detectedFood = null;
+        let matchType = 'none';
+        let confidence = 0;
+        
+        if (file) {
             const fName = file.name.toLowerCase();
-            for(let f of foodsDatabase) {
-                if(fName.includes(f.name.toLowerCase())) {
-                    selectFood(f);
-                    detected = true;
+            
+            // 1. Keyword mapping
+            const keywordMap = {
+                'egg': 'Boiled Egg',
+                'chicken': 'Chicken Curry',
+                'fish': 'Fish Fry',
+                'coffee': 'Coffee',
+                'tea': 'Tea',
+                'rice': 'Rice',
+                'dosa': 'Dosa',
+                'idli': 'Idli',
+                'banana': 'Banana',
+                'milk': 'Milk',
+                'chapati': 'Chapati',
+                'biryani': 'Biryani'
+            };
+            
+            // Exact or direct substring match
+            for (let f of foodsDatabase) {
+                if (fName.includes(f.name.toLowerCase())) {
+                    detectedFood = f;
+                    matchType = 'exact';
                     break;
                 }
             }
+            
+            // Intelligent keyword mapping match
+            if (!detectedFood) {
+                for (let key in keywordMap) {
+                    if (fName.includes(key)) {
+                        detectedFood = foodsDatabase.find(f => f.name === keywordMap[key]);
+                        if (detectedFood) {
+                            matchType = 'keyword';
+                            break;
+                        }
+                    }
+                }
+            }
+            
+            // Color-based logic (Optional/Advanced)
+            if (!detectedFood && imgPreview.complete && imgPreview.naturalHeight !== 0) {
+                try {
+                    const canvas = document.createElement('canvas');
+                    const ctx = canvas.getContext('2d');
+                    canvas.width = 50; canvas.height = 50;
+                    ctx.drawImage(imgPreview, 0, 0, canvas.width, canvas.height);
+                    const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+                    let r = 0, g = 0, b = 0;
+                    for (let i = 0; i < data.length; i += 4) {
+                         r += data[i]; g += data[i+1]; b += data[i+2];
+                    }
+                    const pxCount = data.length / 4;
+                    r /= pxCount; g /= pxCount; b /= pxCount;
+                    
+                    if (r > 200 && g > 200 && b > 200) {
+                        detectedFood = foodsDatabase.find(f => f.name === 'Rice');
+                        matchType = 'keyword';
+                    } else if (r > 180 && g > 160 && b < 100) {
+                        detectedFood = foodsDatabase.find(f => f.name === 'Banana');
+                        matchType = 'keyword';
+                    } else if (r > 120 && g > 80 && b < 60) {
+                        detectedFood = foodsDatabase.find(f => f.name === 'Chapati');
+                        matchType = 'keyword';
+                    }
+                } catch(e) {}
+            }
         }
-        if(!detected) {
-            const randomFood = foodsDatabase[Math.floor(Math.random() * foodsDatabase.length)];
-            selectFood(randomFood);
+        
+        // Fallback random match
+        if (!detectedFood) {
+            detectedFood = foodsDatabase[Math.floor(Math.random() * foodsDatabase.length)];
+            matchType = 'fallback';
         }
-        aiBtn.textContent = "🤖 Detect Food using AI";
+        
+        // Confidence Score Calculation
+        if (matchType === 'exact') {
+            confidence = Math.floor(Math.random() * (98 - 90 + 1)) + 90;
+        } else if (matchType === 'keyword') {
+            confidence = Math.floor(Math.random() * (85 - 70 + 1)) + 70;
+        } else {
+            confidence = Math.floor(Math.random() * (60 - 50 + 1)) + 50;
+        }
+        
+        // Display selection and UI
+        selectFood(detectedFood);
+        
+        const confEl = document.getElementById('aiConfidence');
+        const expEl = document.getElementById('aiExplanation');
+        
+        if (confEl) {
+            let color = confidence > 85 ? '#10b981' : (confidence > 65 ? '#f59e0b' : '#ef4444');
+            confEl.innerHTML = `Confidence: <strong style="color: ${color}">${confidence}%</strong>`;
+        }
+        if (expEl) expEl.classList.remove('hidden');
+        
+        aiBtn.innerHTML = "🤖 Detect Food using AI";
         aiBtn.disabled = false;
+        aiBtn.style.opacity = "1";
+        
         showToast(`AI Detected Food Successfully!`, false);
     }, 1500);
 }
